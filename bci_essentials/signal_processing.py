@@ -285,10 +285,13 @@ def lico(X, y, expansion_factor=3, sum_num=2, shuffle=False):
 
     # Combine original data with synthetic data
     over_X = np.append(X, synthetic_X, axis=0)
-    over_y = np.append(y, np.ones([n_synthetic_trials], dtype=int))
+    over_y = np.append(y, np.full(n_synthetic_trials, minority_class, dtype=y.dtype))
 
     logger.info("LiCO expanded data from %d to %d samples", len(y), len(over_y))
-    logger.info("Final class distribution: %s", np.bincount(over_y).tolist())
+    logger.info(
+        "Final class distribution: %s",
+        dict(zip(*np.unique(over_y, return_counts=True))),
+    )
 
     # Shuffle the data if requested
     if shuffle:
