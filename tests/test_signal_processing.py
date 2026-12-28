@@ -312,6 +312,16 @@ class TestLoadData(unittest.TestCase):
             oversample_y.shape[0] == oversample_X.shape[0]
         )  # Number of labels matches number of trials
 
+    def test_lico_labels_minority_class(self):
+        X = np.random.randn(10, 4, 32)
+        y = np.array([1] * 8 + [0] * 2, dtype=int)
+
+        oversample_X, oversample_y = lico(X, y, expansion_factor=3)
+
+        assert np.sum(oversample_y == 1) == 8
+        assert np.sum(oversample_y == 0) == 6
+        assert oversample_y.shape[0] == oversample_X.shape[0]
+
     def test_smote(self):
         logger.debug("Testing SMOTE function")
 
